@@ -13,6 +13,12 @@ const PITCH =
   "No protein powder, nothing you can't buy at a normal supermarket. " +
   "Mix, top, bake, eat.";
 
+// The gate takes 1-600 characters: fail loudly instead of silently
+// shipping a pitch that breaks it.
+if (!PITCH.trim() || PITCH.length > 600) {
+  throw new Error(`pitch must be 1-600 characters, got ${PITCH.length}`);
+}
+
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), PITCH + "\n", "utf8");
